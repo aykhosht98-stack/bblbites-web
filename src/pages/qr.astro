@@ -1,0 +1,154 @@
+---
+import Layout from '../components/Layout.astro';
+import { copy } from '../lib/copy';
+import { getUtmParams } from '../lib/constants';
+---
+
+<Layout>
+  <div class="mx-auto max-w-2xl px-4 py-20 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        {copy.qr.title}
+      </h1>
+    </div>
+
+    <div class="mt-12 rounded-lg border border-gray-200 bg-white p-8 shadow-sm">
+      <div class="space-y-4">
+        <div>
+          <label class="text-sm font-medium text-gray-700">{copy.qr.codeLabel}</label>
+          <p id="qr-code" class="mt-1 text-lg font-mono text-gray-900">Loading...</p>
+        </div>
+
+        <div id="table-info" class="hidden">
+          <label class="text-sm font-medium text-gray-700">{copy.qr.tableLabel}</label>
+          <p id="table-id" class="mt-1 text-lg text-gray-900"></p>
+        </div>
+
+        <div class="pt-4">
+          <p class="text-sm text-gray-600 mb-4">
+            {copy.qr.explanation}
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <a
+            id="open-in-app"
+            href="#"
+            class="rounded-md bg-primary px-6 py-3 text-center text-base font-semibold text-white shadow-sm hover:bg-primary/90"
+          >
+            {copy.qr.openInApp}
+          </a>
+          <a
+            id="download-app"
+            href="/download"
+            class="rounded-md border border-gray-300 bg-white px-6 py-3 text-center text-base font-semibold text-gray-900 shadow-sm hover:bg-gray-50"
+          >
+            {copy.qr.downloadApp}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Debug Details Toggle -->
+    <div class="mt-8">
+      <details class="rounded-lg border border-gray-200 bg-gray-50 p-4">
+        <summary class="cursor-pointer text-sm font-medium text-gray-700 hover:text-primary">
+          {copy.qr.detailsToggle}
+        </summary>
+        <div id="debug-info" class="mt-4 space-y-2 text-xs font-mono text-gray-600">
+          <div>
+            <strong>Code:</strong> <span id="debug-code">-</span>
+          </div>
+          <div id="debug-table" class="hidden">
+            <strong>Table ID:</strong> <span id="debug-table-id">-</span>
+          </div>
+          <div id="debug-utm" class="hidden">
+            <strong>UTM Params:</strong> <span id="debug-utm-value">-</span>
+          </div>
+          <div>
+            <strong>Current URL:</strong> <span id="debug-url">-</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  // Extract QR code and params from URL
+  function extractQRData() {
+    const pathname = window.location.pathname;
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    // Extract code from /qr/CODE
+    let code = '';
+    const qrMatch = pathname.match(/^\/qr\/(.+)$/);
+    if (qrMatch) {
+      code = qrMatch[1];
+    }
+    
+    // Extract table ID from query params
+    const tableId = urlParams.get('t');
+    
+    // Extract UTM params
+    const utmParams = new URLSearchParams();
+    urlParams.forEach((value, key) => {
+      if (key.startsWith('utm_')) {
+        utmParams.set(key, value);
+      }
+    });
+    
+    // Update UI
+    const codeElement = document.getElementById('qr-code');
+    if (codeElement) {
+      codeElement.textContent = code || 'No code found';
+    }
+    
+    // Update table info if present
+    if (tableId) {
+      const tableInfo = document.getElementById('table-info');
+      const tableIdElement = document.getElementById('table-id');
+      if (tableInfo) tableInfo.classList.remove('hidden');
+      if (tableIdElement) tableIdElement.textContent = tableId;
+    }
+    
+    // Update "Open in App" link
+    const openInAppLink = document.getElementById('open-in-app');
+    if (openInAppLink) {
+      openInAppLink.href = window.location.href;
+    }
+    
+    // Update "Download App" link with UTM params
+    const downloadLink = document.getElementById('download-app');
+    if (downloadLink && utmParams.toString()) {
+      const downloadUrl = new URL('/download', window.location.origin);
+      utmParams.forEach((value, key) => {
+        downloadUrl.searchParams.set(key, value);
+      });
+      downloadLink.href = downloadUrl.toString();
+    }
+    
+    // Update debug info
+    const debugCode = document.getElementById('debug-code');
+    const debugTable = document.getElementById('debug-table');
+    const debugTableId = document.getElementById('debug-table-id');
+    const debugUtm = document.getElementById('debug-utm');
+    const debugUtmValue = document.getElementById('debug-utm-value');
+    const debugUrl = document.getElementById('debug-url');
+    
+    if (debugCode) debugCode.textContent = code || '-';
+    if (tableId) {
+      if (debugTable) debugTable.classList.remove('hidden');
+      if (debugTableId) debugTableId.textContent = tableId;
+    }
+    if (utmParams.toString()) {
+      if (debugUtm) debugUtm.classList.remove('hidden');
+      if (debugUtmValue) debugUtmValue.textContent = utmParams.toString();
+    }
+    if (debugUrl) debugUrl.textContent = window.location.href;
+  }
+  
+  // Run on page load
+  extractQRData();
+</script>
+

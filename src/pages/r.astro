@@ -1,0 +1,137 @@
+---
+import Layout from '../components/Layout.astro';
+import { copy } from '../lib/copy';
+---
+
+<Layout>
+  <head>
+    <title id="page-title">Restaurant - {copy.brandName}</title>
+    <meta id="page-description" name="description" content="Discover authentic food posts from this restaurant" />
+  </head>
+
+  <div class="bg-white">
+    <!-- Restaurant Header -->
+    <div class="bg-gray-50">
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h1 id="restaurant-name" class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+            Loading...
+          </h1>
+          <p class="mt-4 text-lg text-gray-600">
+            {copy.restaurant.placeholder.description}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Restaurant Content -->
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <!-- Main Content -->
+        <div class="lg:col-span-2 space-y-8">
+          <!-- Top Bites -->
+          <section>
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">
+              {copy.restaurant.topBites}
+            </h2>
+            <div class="rounded-lg border border-gray-200 bg-gray-50 p-8 text-center">
+              <p class="text-gray-500">TODO: Fetch and display top posts from Firestore</p>
+            </div>
+          </section>
+
+          <!-- Recent Posts -->
+          <section>
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">
+              {copy.restaurant.recentPosts}
+            </h2>
+            <div class="rounded-lg border border-gray-200 bg-gray-50 p-8 text-center">
+              <p class="text-gray-500">TODO: Fetch and display recent posts from Firestore</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-6">
+          <!-- Location -->
+          <section class="rounded-lg border border-gray-200 bg-white p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">
+              {copy.restaurant.location}
+            </h3>
+            <p class="text-gray-600">{copy.restaurant.placeholder.location}</p>
+          </section>
+
+          <!-- Hours -->
+          <section class="rounded-lg border border-gray-200 bg-white p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">
+              {copy.restaurant.hours}
+            </h3>
+            <p class="text-gray-600">{copy.restaurant.placeholder.hours}</p>
+          </section>
+
+          <!-- CTAs -->
+          <div class="flex flex-col gap-3">
+            <a
+              id="open-in-app"
+              href="#"
+              class="rounded-md bg-primary px-6 py-3 text-center text-base font-semibold text-white shadow-sm hover:bg-primary/90"
+            >
+              {copy.restaurant.openInApp}
+            </a>
+            <a
+              href="/download"
+              class="rounded-md border border-gray-300 bg-white px-6 py-3 text-center text-base font-semibold text-gray-900 shadow-sm hover:bg-gray-50"
+            >
+              {copy.restaurant.downloadApp}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  // Extract restaurant slug from URL and format it
+  function extractRestaurantData() {
+    const pathname = window.location.pathname;
+    
+    // Extract slug from /r/SLUG
+    let slug = '';
+    const slugMatch = pathname.match(/^\/r\/(.+)$/);
+    if (slugMatch) {
+      slug = slugMatch[1];
+    }
+    
+    // Format slug to restaurant name (e.g., "koshary-abou-tarek" -> "Koshary Abou Tarek")
+    const restaurantName = slug
+      .split('-')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+    
+    // Update UI
+    const nameElement = document.getElementById('restaurant-name');
+    if (nameElement) {
+      nameElement.textContent = restaurantName || 'Restaurant';
+    }
+    
+    // Update page title and meta
+    const titleElement = document.getElementById('page-title');
+    const descElement = document.getElementById('page-description');
+    if (titleElement) {
+      titleElement.textContent = `${restaurantName} - ${document.title.split(' - ')[1] || 'BBLBITES'}`;
+    }
+    if (descElement) {
+      descElement.setAttribute('content', `Discover authentic food posts from ${restaurantName}`);
+    }
+    
+    // Update "Open in App" link
+    const openInAppLink = document.getElementById('open-in-app');
+    if (openInAppLink) {
+      openInAppLink.href = window.location.href;
+    }
+  }
+  
+  // Run on page load
+  extractRestaurantData();
+</script>
+

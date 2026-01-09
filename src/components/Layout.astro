@@ -1,0 +1,59 @@
+---
+import { copy } from '../lib/copy';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen bg-white text-gray-900 antialiased">
+    <nav class="border-b border-gray-200 bg-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <div class="flex items-center">
+            <a href="/" class="text-2xl font-bold text-primary">
+              {copy.brandName}
+            </a>
+          </div>
+          <div class="hidden md:flex md:items-center md:space-x-6">
+            <a href="/download" class="text-sm font-medium text-gray-700 hover:text-primary">
+              {copy.nav.download}
+            </a>
+            <a href="/r/example" class="text-sm font-medium text-gray-700 hover:text-primary">
+              {copy.nav.restaurants}
+            </a>
+            <a href="/support" class="text-sm font-medium text-gray-700 hover:text-primary">
+              {copy.nav.support}
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="border-t border-gray-200 bg-gray-50 mt-auto">
+      <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-center justify-between space-y-4 md:flex-row md:space-y-0">
+          <p class="text-sm text-gray-600">{copy.footer.copyright}</p>
+          <div class="flex space-x-6">
+            <a href="/legal/privacy" class="text-sm text-gray-600 hover:text-primary">
+              {copy.footer.privacy}
+            </a>
+            <a href="/legal/terms" class="text-sm text-gray-600 hover:text-primary">
+              {copy.footer.terms}
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+

@@ -1,0 +1,103 @@
+---
+import Layout from '../components/Layout.astro';
+import { copy } from '../lib/copy';
+---
+
+<Layout>
+  <div class="bg-white">
+    <!-- Hero Section -->
+    <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-32">
+      <div class="text-center">
+        <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+          {copy.landing.hero.headline}
+        </h1>
+        <p class="mt-6 text-lg leading-8 text-gray-600 max-w-2xl mx-auto">
+          {copy.landing.hero.subheadline}
+        </p>
+        <div class="mt-10 flex items-center justify-center gap-x-6">
+          <a
+            href="/download"
+            class="rounded-md bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            {copy.landing.hero.ctaPrimary}
+          </a>
+          <a
+            href="/support"
+            class="text-base font-semibold leading-6 text-gray-900 hover:text-primary"
+          >
+            {copy.landing.hero.ctaSecondary}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="bg-gray-50 py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+            {copy.landing.howItWorks.title}
+          </h2>
+        </div>
+        <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div class="text-center">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
+              <span class="text-3xl">📱</span>
+            </div>
+            <h3 class="mt-6 text-lg font-semibold text-gray-900">
+              {copy.landing.howItWorks.step1.title}
+            </h3>
+            <p class="mt-2 text-sm text-gray-600">
+              {copy.landing.howItWorks.step1.description}
+            </p>
+          </div>
+          <div class="text-center">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
+              <span class="text-3xl">🔍</span>
+            </div>
+            <h3 class="mt-6 text-lg font-semibold text-gray-900">
+              {copy.landing.howItWorks.step2.title}
+            </h3>
+            <p class="mt-2 text-sm text-gray-600">
+              {copy.landing.howItWorks.step2.description}
+            </p>
+          </div>
+          <div class="text-center">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
+              <span class="text-3xl">📸</span>
+            </div>
+            <h3 class="mt-6 text-lg font-semibold text-gray-900">
+              {copy.landing.howItWorks.step3.title}
+            </h3>
+            <p class="mt-2 text-sm text-gray-600">
+              {copy.landing.howItWorks.step3.description}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For Restaurants -->
+    <section class="py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+            {copy.landing.forRestaurants.title}
+          </h2>
+          <p class="mt-6 text-lg leading-8 text-gray-600 max-w-2xl mx-auto">
+            {copy.landing.forRestaurants.description}
+          </p>
+          <div class="mt-10">
+            <a
+              href="/support"
+              class="rounded-md bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-primary/90"
+            >
+              {copy.landing.forRestaurants.cta}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+

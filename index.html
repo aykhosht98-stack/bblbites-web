@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- Google Sign-In Client ID (REQUIRED for web) -->
+  <!-- 
+    INSTRUCTIONS:
+    1. Go to Firebase Console: https://console.firebase.google.com/
+    2. Select project: bblbites
+    3. Go to: Authentication > Sign-in method > Google
+    4. Under "Web SDK configuration", copy the "Web client ID"
+    5. Replace YOUR_CLIENT_ID_HERE below with the actual Client ID
+    6. Uncomment the meta tag below
+  -->
+   <meta name="google-signin-client_id" content="312324926974-s1tg7h08ta8qon9ohvhpbnq51buurtgl.apps.googleusercontent.com" />
+
+  <!-- Facebook SDK (OPTIONAL for web - improves Facebook login experience) -->
+  <!-- 
+    INSTRUCTIONS (if Facebook login fails):
+    1. Go to Facebook Developers: https://developers.facebook.com/
+    2. Create/Select your app
+    3. Get your App ID
+    4. Add it below and uncomment the script tag
+  -->
+  <!-- <script>
+    window.fbAsyncInit = function() {
+      FB.init({
+        appId: 'YOUR_FACEBOOK_APP_ID',
+        autoLogAppEvents: true,
+        xfbml: true,
+        version: 'v18.0'
+      });
+    };
+  </script>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script> -->
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="bblbite">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>BBLBITES</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+    }
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="loading" id="loading">
+    <div>
+      <div style="text-align: center;">
+        <div style="font-size: 24px; font-weight: bold; margin-bottom: 16px;">BBLBITES</div>
+        <div>Loading...</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Hide loading message when Flutter app loads
+    window.addEventListener('flutter-first-frame', function() {
+      const loading = document.getElementById('loading');
+      if (loading) {
+        loading.style.display = 'none';
+      }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

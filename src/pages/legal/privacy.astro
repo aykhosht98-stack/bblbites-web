@@ -1,0 +1,27 @@
+---
+import Layout from '../../components/Layout.astro';
+import { copy } from '../../lib/copy';
+---
+
+<Layout>
+  <head>
+    <title>{copy.legal.privacy.title} - {copy.brandName}</title>
+  </head>
+
+  <div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-bold tracking-tight text-gray-900">
+      {copy.legal.privacy.title}
+    </h1>
+    <p class="mt-2 text-sm text-gray-600">
+      {copy.legal.privacy.lastUpdated}
+    </p>
+
+    <div class="mt-8 prose prose-lg max-w-none">
+      <div class="rounded-lg border-2 border-yellow-200 bg-yellow-50 p-6 my-8">
+        <p class="text-yellow-800 font-semibold mb-2">⚠️ TODO: Legal Review Required</p>
+        <p class="text-yellow-800">{copy.legal.privacy.placeholder}</p>
+      </div>
+    </div>
+  </div>
+</Layout>
+

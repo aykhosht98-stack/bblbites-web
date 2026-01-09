@@ -1,0 +1,96 @@
+---
+import Layout from '../components/Layout.astro';
+import { copy } from '../lib/copy';
+import { APP_STORE_URL, PLAY_STORE_URL, getUtmParams } from '../lib/constants';
+
+const searchParams = Astro.url.searchParams;
+const utmParams = getUtmParams(searchParams);
+
+// Build store URLs with UTM params
+const appStoreUrl = new URL(APP_STORE_URL);
+const playStoreUrl = new URL(PLAY_STORE_URL);
+utmParams.forEach((value, key) => {
+  appStoreUrl.searchParams.set(key, value);
+  playStoreUrl.searchParams.set(key, value);
+});
+
+// Build download page URL with UTM params for "Open in App" link
+const downloadUrl = new URL('/download', Astro.url.origin);
+utmParams.forEach((value, key) => {
+  downloadUrl.searchParams.set(key, value);
+});
+---
+
+<Layout>
+  <div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+        {copy.download.title}
+      </h1>
+      <p class="mt-4 text-lg text-gray-600">
+        {copy.download.subtitle}
+      </p>
+    </div>
+
+    <div class="mt-12 space-y-4">
+      <!-- iOS Button -->
+      <div id="ios-button" class="rounded-lg border-2 p-6 transition-all border-gray-200">
+        <a
+          href={appStoreUrl.toString()}
+          class="flex items-center justify-center space-x-3 rounded-md bg-black px-6 py-4 text-white hover:bg-gray-800"
+        >
+          <span class="text-2xl">🍎</span>
+          <span class="font-semibold">{copy.download.iosButton}</span>
+        </a>
+      </div>
+
+      <!-- Android Button -->
+      <div id="android-button" class="rounded-lg border-2 p-6 transition-all border-gray-200">
+        <a
+          href={playStoreUrl.toString()}
+          class="flex items-center justify-center space-x-3 rounded-md bg-green-600 px-6 py-4 text-white hover:bg-green-700"
+        >
+          <span class="text-2xl">🤖</span>
+          <span class="font-semibold">{copy.download.androidButton}</span>
+        </a>
+      </div>
+
+      <!-- Open in App Link -->
+      <div class="pt-4 text-center">
+        <a
+          href={downloadUrl.toString()}
+          class="text-sm text-primary hover:underline"
+        >
+          {copy.download.openInApp}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Platform detection and auto-highlight
+    if (typeof window !== 'undefined') {
+      const userAgent = navigator.userAgent.toLowerCase();
+      let platform = 'other';
+      if (userAgent.includes('iphone') || userAgent.includes('ipad') || userAgent.includes('ipod')) {
+        platform = 'ios';
+      } else if (userAgent.includes('android')) {
+        platform = 'android';
+      }
+
+      const iosButton = document.getElementById('ios-button');
+      const androidButton = document.getElementById('android-button');
+
+      if (platform === 'ios' && iosButton) {
+        iosButton.classList.remove('border-gray-200');
+        iosButton.classList.add('border-primary', 'bg-primary/5');
+        iosButton.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (platform === 'android' && androidButton) {
+        androidButton.classList.remove('border-gray-200');
+        androidButton.classList.add('border-primary', 'bg-primary/5');
+        androidButton.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  </script>
+</Layout>
+

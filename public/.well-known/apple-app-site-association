@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "TODO: Replace with your Team ID + Bundle ID (e.g., ABC123DEF4.com.bblbites.app)",
+        "paths": [
+          "/qr/*",
+          "/r/*",
+          "/download"
+        ]
+      }
+    ]
+  }
+}
+
